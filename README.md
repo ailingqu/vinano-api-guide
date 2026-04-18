@@ -1,23 +1,23 @@
-# NanoBananas.AI API Guide — Claude Code Skill
+# ViNano AI API Guide — Claude Code Skill
 
-A comprehensive Claude Code skill for building with the [NanoBananas.AI](https://nanobananas.ai) API. Covers image generation, video generation, pricing, authentication, and includes ready-to-use code examples.
+A comprehensive Claude Code skill for building with the [ViNano AI](https://vinano.ai) API. Covers image generation, video generation, pricing, authentication, and includes ready-to-use code examples.
 
 ## What is this?
 
-This is an [Agent Skill](https://github.com/anthropics/skills) for [Claude Code](https://claude.ai/code) that teaches Claude how to use the NanoBananas.AI API. Once installed, you can ask Claude to help you integrate NanoBananas image and video generation into your projects.
+This is an [Agent Skill](https://github.com/anthropics/skills) for [Claude Code](https://claude.ai/code) that teaches Claude how to use the ViNano AI API. Once installed, you can ask Claude to help you integrate ViNano AI image and video generation into your projects.
 
 ## Install
 
 ```bash
 # Add as a Claude Code plugin
-claude plugin add github:ailingqu/nanobananas-api-guide
+claude plugin add github:ailingqu/vinano-api-guide
 ```
 
 Or manually copy `SKILL.md` to your project:
 
 ```bash
-mkdir -p .claude/skills/nanobananas-api-guide
-cp SKILL.md .claude/skills/nanobananas-api-guide/
+mkdir -p .claude/skills/vinano-api-guide
+cp SKILL.md .claude/skills/vinano-api-guide/
 ```
 
 ## Usage
@@ -25,14 +25,14 @@ cp SKILL.md .claude/skills/nanobananas-api-guide/
 After installation, use it in Claude Code:
 
 ```
-/nanobananas-api-guide How do I generate an image with Python?
-/nanobananas-api-guide What are the video generation pricing options?
-/nanobananas-api-guide Help me set up async image generation in Node.js
+/vinano-api-guide How do I generate an image with Python?
+/vinano-api-guide What are the video generation pricing options?
+/vinano-api-guide Help me set up async image generation in Node.js
 ```
 
 Or just ask naturally — Claude will automatically activate the skill when relevant:
 
-> "Help me integrate NanoBananas API into my app"
+> "Help me integrate ViNano AI API into my app"
 
 ## What's Covered
 
@@ -67,10 +67,10 @@ Or just ask naturally — Claude will automatically activate the skill when rele
 
 ## Links
 
-- [NanoBananas.AI](https://nanobananas.ai) — Main website
-- [API Documentation](https://nanobananas.ai/api) — Interactive API docs
-- [Pricing Plans](https://nanobananas.ai/pricing) — Subscription & credit packages
-- [API Keys](https://nanobananas.ai/api-keys) — Manage your API keys
+- [ViNano AI](https://vinano.ai) — Main website
+- [API Documentation](https://vinano.ai/api) — Interactive API docs
+- [Pricing Plans](https://vinano.ai/pricing) — Subscription & credit packages
+- [API Keys](https://vinano.ai/api-keys) — Manage your API keys
 
 ## License
 

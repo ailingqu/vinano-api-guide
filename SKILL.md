@@ -1,14 +1,14 @@
 ---
-name: nanobananas-api-guide
-description: "Complete guide for using the NanoBananas.AI API — image generation, video generation, pricing, authentication, and code examples in Python/Node.js/cURL. Use when building apps with NanoBananas API, checking pricing, or troubleshooting API errors."
+name: vinano-api-guide
+description: "Complete guide for using the ViNano AI API — image generation, video generation, pricing, authentication, and code examples in Python/Node.js/cURL. Use when building apps with ViNano AI API, checking pricing, or troubleshooting API errors."
 ---
 
-# NanoBananas.AI API Guide
+# ViNano AI API Guide
 
-Your complete reference for building with the NanoBananas.AI API. Generate images and videos using state-of-the-art AI models.
+Your complete reference for building with the ViNano AI API. Generate images and videos using state-of-the-art AI models.
 
-**Base URL**: `https://nanobananas.ai`
-**Documentation**: https://nanobananas.ai/api
+**Base URL**: `https://vinano.ai`
+**Documentation**: https://vinano.ai/api
 
 ---
 
@@ -20,7 +20,7 @@ All API requests require an API key via header:
 Authorization: Bearer YOUR_API_KEY
 ```
 
-Get your API key at: https://nanobananas.ai/api-keys
+Get your API key at: https://vinano.ai/api-keys
 
 **Requirement**: Advanced subscription plan ($29.90/month or $269.90/year)
 
@@ -31,7 +31,7 @@ Get your API key at: https://nanobananas.ai/api-keys
 ### Generate an Image (30 seconds)
 
 ```bash
-curl -X POST "https://nanobananas.ai/api/v1/images/generate" \
+curl -X POST "https://vinano.ai/api/v1/images/generate" \
   -H "Authorization: Bearer YOUR_API_KEY" \
   -F "prompt=A golden retriever playing in autumn leaves, cinematic lighting"
 ```
@@ -40,13 +40,13 @@ curl -X POST "https://nanobananas.ai/api/v1/images/generate" \
 
 ```bash
 # Step 1: Submit task
-curl -X POST "https://nanobananas.ai/api/v1/video/generate" \
+curl -X POST "https://vinano.ai/api/v1/video/generate" \
   -H "Authorization: Bearer YOUR_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{"prompt": "A cat playing with a ball in slow motion", "model": "veo3"}'
 
 # Step 2: Poll status (use task_id from step 1)
-curl "https://nanobananas.ai/api/v1/video/status?task_id=YOUR_TASK_ID" \
+curl "https://vinano.ai/api/v1/video/status?task_id=YOUR_TASK_ID" \
   -H "Authorization: Bearer YOUR_API_KEY"
 ```
 
@@ -103,7 +103,7 @@ Supports `multipart/form-data` and `application/json`.
 ```json
 {
   "status": 200,
-  "images": ["https://img.nanobananas.ai/xxx.webp"],
+  "images": ["https://img.vinano.ai/xxx.webp"],
   "uuid": "abc123-def456",
   "prompt": "A golden retriever...",
   "credits": { "remaining": 4500, "costCredits": 10 }
@@ -204,7 +204,7 @@ Poll until `status` is `completed`:
   "data": {
     "task_id": "abc123-def456",
     "status": "completed",
-    "video_url": "https://video.nanobananas.ai/xxx.mp4",
+    "video_url": "https://video.vinano.ai/xxx.mp4",
     "progress": 100
   }
 }
@@ -220,7 +220,7 @@ Poll until `status` is `completed`:
 import requests
 
 API_KEY = "YOUR_API_KEY"
-API_URL = "https://nanobananas.ai/api/v1/images/generate"
+API_URL = "https://vinano.ai/api/v1/images/generate"
 
 response = requests.post(API_URL, headers={
     "Authorization": f"Bearer {API_KEY}"
@@ -243,7 +243,7 @@ if result["status"] == 200:
 import requests, time
 
 API_KEY = "YOUR_API_KEY"
-BASE = "https://nanobananas.ai/api/v1"
+BASE = "https://vinano.ai/api/v1"
 HEADERS = {"Authorization": f"Bearer {API_KEY}", "Content-Type": "application/json"}
 
 # Submit
@@ -272,7 +272,7 @@ while True:
 ### Node.js — Generate Image
 
 ```javascript
-const response = await fetch("https://nanobananas.ai/api/v1/images/generate", {
+const response = await fetch("https://vinano.ai/api/v1/images/generate", {
   method: "POST",
   headers: {
     "Authorization": "Bearer YOUR_API_KEY",
@@ -293,7 +293,7 @@ console.log("Image URL:", result.images[0]);
 ### cURL — Image-to-Image with File Upload
 
 ```bash
-curl -X POST "https://nanobananas.ai/api/v1/images/generate" \
+curl -X POST "https://vinano.ai/api/v1/images/generate" \
   -H "Authorization: Bearer YOUR_API_KEY" \
   -F "prompt=Transform this photo into an oil painting style" \
   -F "image=@photo.jpg" \
@@ -304,7 +304,7 @@ curl -X POST "https://nanobananas.ai/api/v1/images/generate" \
 ### cURL — Seedance Video with Reference Image
 
 ```bash
-curl -X POST "https://nanobananas.ai/api/v1/video/generate" \
+curl -X POST "https://vinano.ai/api/v1/video/generate" \
   -H "Authorization: Bearer YOUR_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
@@ -320,7 +320,7 @@ curl -X POST "https://nanobananas.ai/api/v1/video/generate" \
 ### cURL — Seedance 2.0 with Multiple Files
 
 ```bash
-curl -X POST "https://nanobananas.ai/api/v1/video/generate" \
+curl -X POST "https://vinano.ai/api/v1/video/generate" \
   -H "Authorization: Bearer YOUR_API_KEY" \
   -F "prompt=Use @1 as opening scene, transition to @2 setting" \
   -F "model=seedance" \
