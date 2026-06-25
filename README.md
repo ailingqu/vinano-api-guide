@@ -1,6 +1,8 @@
 # ViNano AI API Guide — Claude Code Skill
 
-A comprehensive Claude Code skill for building with the [ViNano AI](https://vinano.ai) API. Covers image generation, video generation, pricing, authentication, and includes ready-to-use code examples.
+> 🌐 **Official website:** [vinano.ai](https://vinano.ai) · [API Docs](https://vinano.ai/api) · [API Keys](https://vinano.ai/api-keys)
+
+A comprehensive Claude Code skill for building with the [ViNano AI](https://vinano.ai) API. Covers image generation, video generation, authentication, and includes ready-to-use code examples.
 
 ## What is this?
 
@@ -26,7 +28,7 @@ After installation, use it in Claude Code:
 
 ```
 /vinano-api-guide How do I generate an image with Python?
-/vinano-api-guide What are the video generation pricing options?
+/vinano-api-guide Which models support first/last frame video?
 /vinano-api-guide Help me set up async image generation in Node.js
 ```
 
@@ -37,39 +39,38 @@ Or just ask naturally — Claude will automatically activate the skill when rele
 ## What's Covered
 
 - **Authentication** — API key setup and subscription requirements
-- **Image Generation** — 5 models, sync & async APIs, img2img, aspect ratios, resolutions
-- **Video Generation** — Veo 3.1, Sora 2, Seedance 1.0/1.5/2.0 Pro with full parameter reference
+- **Image Generation** — Latest models, sync & async APIs, img2img, aspect ratios, resolutions
+- **Video Generation** — Veo 3.1, Seedance 1.0/1.5/2.0 Pro with full parameter reference
 - **Code Examples** — Python, Node.js, cURL for every use case
-- **Pricing** — Complete credit costs for all models and subscription plans
+- **Model Reference** — Capabilities, resolutions, durations, and aspect ratios per model
 - **Error Handling** — Status codes, rate limits, troubleshooting
 
 ## Supported Models
 
 ### Image Models
 
-| Model ID | Name | Credits (1k/2k/4k) |
-|----------|------|---------------------|
-| `gemini-2.5-flash-image-preview` | Nano Banana | 10 / 15 / - |
-| `gemini-3.1-pro-image-preview` | Nano Banana 2 | 25 / 35 / 60 |
-| `gemini-3-pro-image-preview` | Nano Banana Pro | 30 / 50 / 80 |
-| `gemini-3-pro-image-preview-vip` | Nano Banana Pro VIP | 40 / 60 / 90 |
-| `sora_image` | GPT-4o | 10 / - / - |
+| Model ID | Name | Notes |
+|----------|------|-------|
+| `gemini-2.5-flash-image-preview` | Nano Banana | Default, fastest |
+| `gemini-3.1-pro-image-preview` | Nano Banana 2 | Higher quality |
+| `gemini-3-pro-image-preview` | Nano Banana Pro | Highest quality |
+| `sora_image` | GPT-Image 2 | OpenAI model |
+| `Seedance-5.0` | Seedance 5.0 | Supports 2k/3k output |
 
 ### Video Models
 
-| Model | Duration | Credits |
-|-------|----------|---------|
-| Veo 3.1 Fast | 8s | 150 |
-| Seedance 1.0 Pro | 5-10s | 30-200 |
-| Seedance 1.5 Pro | 5-12s | 120-360 |
-| Seedance 2.0 Pro | 15s | 1200 |
-| Sora 2 | 10-15s | 160-900 |
+| Model | Modes / Versions | Duration |
+|-------|------------------|----------|
+| `veo3.1` | fast, pro | — |
+| `seedance` 1.0-pro | 480p / 720p / 1080p | 5, 8, 12s |
+| `seedance` 1.5-pro | first/last frame | 5, 10, 12s |
+| `seedance` 2.0-pro | images + videos + audio | 5, 10, 15s |
 
 ## Links
 
 - [ViNano AI](https://vinano.ai) — Main website
 - [API Documentation](https://vinano.ai/api) — Interactive API docs
-- [Pricing Plans](https://vinano.ai/pricing) — Subscription & credit packages
+- [Plans](https://vinano.ai/pricing) — Subscription plans & API access
 - [API Keys](https://vinano.ai/api-keys) — Manage your API keys
 
 ## License

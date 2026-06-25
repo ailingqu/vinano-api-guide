@@ -1,6 +1,6 @@
 ---
 name: vinano-api-guide
-description: "Complete guide for using the ViNano AI API — image generation, video generation, pricing, authentication, and code examples in Python/Node.js/cURL. Use when building apps with ViNano AI API, checking pricing, or troubleshooting API errors."
+description: "Complete guide for using the ViNano AI API — image generation, video generation, authentication, and code examples in Python/Node.js/cURL. Use when building apps with ViNano AI API or troubleshooting API errors."
 ---
 
 # ViNano AI API Guide
@@ -22,7 +22,7 @@ Authorization: Bearer YOUR_API_KEY
 
 Get your API key at: https://vinano.ai/api-keys
 
-**Requirement**: Advanced subscription plan ($29.90/month or $269.90/year)
+**Requirement**: An active API-eligible subscription plan. See current plans at https://vinano.ai/pricing
 
 ---
 
@@ -43,7 +43,7 @@ curl -X POST "https://vinano.ai/api/v1/images/generate" \
 curl -X POST "https://vinano.ai/api/v1/video/generate" \
   -H "Authorization: Bearer YOUR_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"prompt": "A cat playing with a ball in slow motion", "model": "veo3"}'
+  -d '{"prompt": "A cat playing with a ball in slow motion", "model": "veo3.1"}'
 
 # Step 2: Poll status (use task_id from step 1)
 curl "https://vinano.ai/api/v1/video/status?task_id=YOUR_TASK_ID" \
@@ -74,19 +74,17 @@ Supports `multipart/form-data` and `application/json`.
 
 ### Supported Image Models
 
-| Model ID | Name | 1k | 2k | 4k | Notes |
-|----------|------|-----|-----|-----|-------|
-| `gemini-2.5-flash-image-preview` | Nano Banana | 10 | 15 | - | Default, fastest |
-| `gemini-3.1-pro-image-preview` | Nano Banana 2 | 25 | 35 | 60 | Better quality, extended aspect ratios |
-| `gemini-3-pro-image-preview` | Nano Banana Pro | 30 | 50 | 80 | Highest quality |
-| `gemini-3-pro-image-preview-vip` | Nano Banana Pro VIP | 40 | 60 | 90 | Dedicated stable channel |
-| `sora_image` | GPT-4o | 10 | - | - | OpenAI model |
+| Model ID | Name | Notes |
+|----------|------|-------|
+| `gemini-2.5-flash-image-preview` | Nano Banana | Default, fastest |
+| `gemini-3.1-pro-image-preview` | Nano Banana 2 | Higher quality |
+| `gemini-3-pro-image-preview` | Nano Banana Pro | Highest quality |
+| `sora_image` | GPT-Image 2 | OpenAI model |
+| `Seedance-5.0` | Seedance 5.0 | Supports 2k/3k output |
 
 ### Aspect Ratios
 
-**All models**: `auto`, `1:1`, `16:9`, `9:16`, `4:3`, `3:4`, `3:2`, `2:3`
-
-**Nano Banana 2 additionally supports**: `4:1`, `1:4`, `8:1`, `1:8`
+`1:1`, `16:9`, `9:16`, `4:3`, `3:4`
 
 ### Output Dimensions (img_size)
 
@@ -96,7 +94,7 @@ Supports `multipart/form-data` and `application/json`.
 | `2k` | ~2048x2048 | ~2560x1440 | ~1440x2560 |
 | `4k` | ~4096x4096 | ~3840x2160 | ~2160x3840 |
 
-> `img_size` only applies to Nano Banana 2 / Pro / Pro VIP models.
+> `img_size` support varies by model: Nano Banana 2 / Nano Banana Pro support `1k`/`2k`/`4k`; Seedance 5.0 supports `2k`/`3k`.
 
 ### Image Response (200)
 
@@ -139,46 +137,27 @@ Poll until `status` is `completed` or `failed`.
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
 | `prompt` | string | **Yes** | Video description (max 1500 chars) |
-| `model` | string | No | `veo3` (default), `sora2`, `seedance` |
-| `aspect_ratio` | string | No | `16:9`, `9:16`, `1:1` |
+| `model` | string | **Yes** | `veo3.1` or `seedance` |
+| `aspect_ratio` | string | No | See model limits below |
 | `resolution` | string | No | `480p`, `720p`, `1080p` |
 | `duration` | number | No | Seconds (model-dependent) |
 | `image_url` | string/string[] | No | Reference image(s) for img2video |
+| `video_url` | string/string[] | No | Reference video(s), Seedance 2.0 Pro only (up to 3) |
+| `audio_url` | string/string[] | No | Reference audio file(s), Seedance 2.0 Pro only (up to 3) |
 | `image_file` | File (repeatable) | No | Upload reference files (form-data) |
-| `veo3_mode` | string | No | `fast` or `pro` (Veo3 only) |
+| `veo3_mode` | string | No | `fast` or `pro` (veo3.1 only) |
 | `seedance_version` | string | No | `1.0-pro`, `1.5-pro`, `2.0-pro` |
 
-### Video Models & Pricing
+### Video Models & Limits
 
-**Veo 3.1**
-| Mode | Duration | Credits | Est. USD |
-|------|----------|---------|----------|
-| Fast | 8s | 150 | ~$0.19 |
-| Pro | 8s | 750 | ~$0.94 |
+| Model | Aspect Ratios | Resolution | Duration | Mode | Reference Input |
+|-------|---------------|------------|----------|------|-----------------|
+| `veo3.1` | 16:9, 9:16, Auto | — | — | `fast`, `pro` | up to 2 reference images |
+| `seedance` 1.0-pro | 16:9, 9:16, 1:1, 21:9, 9:21 | 480p, 720p, 1080p | 5, 8, 12s | — | single reference image |
+| `seedance` 1.5-pro | 16:9, 9:16, 1:1, 21:9, 9:21 | 480p, 720p, 1080p | 5, 10, 12s | — | first/last frame `[firstUrl, lastUrl]` |
+| `seedance` 2.0-pro | 16:9, 9:16, 1:1, 4:3, 3:4 | 480p, 720p, 1080p | 5, 10, 15s | — | images (≤9) + videos (≤3) + audio (≤3), total ≤12 |
 
-**Seedance 1.0 Pro**
-| Duration | 480p | 720p | 1080p |
-|----------|------|------|-------|
-| 5s | 30 | 60 | 120 |
-| 10s | 60 | 100 | 200 |
-
-**Seedance 1.5 Pro** (audio supported)
-| Duration | Credits |
-|----------|---------|
-| 5s | 120 |
-| 10s | 240 |
-| 12s | 360 |
-
-**Seedance 2.0 Pro** (audio + multi-image, up to 5)
-| Duration | Credits |
-|----------|---------|
-| 15s | 1200 |
-
-**Sora 2**
-| Version | Resolution | 10s | 15s |
-|---------|-----------|-----|-----|
-| Stable | 720p | 180 | 360 |
-| Standard | 1080p | 600 | 900 |
+> If a parameter exceeds a model's limits, the API returns HTTP 400 with the valid values.
 
 ### Video Response (202)
 
@@ -249,7 +228,7 @@ HEADERS = {"Authorization": f"Bearer {API_KEY}", "Content-Type": "application/js
 # Submit
 resp = requests.post(f"{BASE}/video/generate", headers=HEADERS, json={
     "prompt": "A drone flying over a mountain landscape",
-    "model": "veo3",
+    "model": "veo3.1",
     "veo3_mode": "fast"
 })
 task_id = resp.json()["data"]["task_id"]
@@ -333,25 +312,6 @@ curl -X POST "https://vinano.ai/api/v1/video/generate" \
 
 ---
 
-## Pricing Plans
-
-| Plan | Price (USD) | Credits | Per 10 Credits |
-|------|-------------|---------|----------------|
-| Professional Monthly | $9.90/mo | 3,800 | $0.026 |
-| Advanced Monthly | $29.90/mo | 18,000 | $0.017 |
-| Professional Annual | $89.90/yr | 45,600 | $0.020 |
-| Advanced Annual | $269.90/yr | 216,000 | $0.012 |
-| One-Time Standard | $12.90 | 4,560 | $0.028 |
-| One-Time Professional | $29.90 | 10,565 | $0.028 |
-| One-Time Advanced | $69.90 | 24,700 | $0.028 |
-| Large $200 | $200 | 120,000 (+20%) | $0.017 |
-| Large $500 | $500 | 337,500 (+35%) | $0.015 |
-| Large $1000 | $1,000 | 800,000 (+60%) | $0.013 |
-
-> Failed tasks are never charged. Credits are refunded automatically.
-
----
-
 ## Error Handling
 
 | Code | Meaning | Action |
@@ -361,7 +321,7 @@ curl -X POST "https://vinano.ai/api/v1/video/generate" \
 | 400 | Bad request / Prompt too long | Check parameters |
 | 401 | Invalid API key | Check Authorization header |
 | 402 | Insufficient credits | Top up credits |
-| 403 | No API permission | Upgrade to Advanced plan |
+| 403 | No API permission | Upgrade to an API-eligible plan |
 | 429 | Rate limited | Wait and retry (check `Retry-After` header) |
 | 500 | Server error | Retry after a few seconds |
 
@@ -380,7 +340,6 @@ Check response headers:
 
 1. **Use async API for production** — `/api/v1/images/async` is more stable than sync
 2. **Poll with 5-10s intervals** — Don't hammer the status endpoint
-3. **Nano Banana 2 for wide/tall images** — Only model supporting `4:1`, `1:4`, `8:1`, `1:8`
-4. **Seedance 1.0 Pro for budget video** — 480p 5s costs only 30 credits (~$0.04)
-5. **Annual plans save 25%** — Advanced Annual is the best value at $0.012 per 10 credits
-6. **Google Search enhancement** — Add `"googleSearch": "true"` with Nano Banana 2 for real-time context
+3. **Seedance 1.5-pro for first/last frame control** — Pass `image_url` as `[firstUrl, lastUrl]`
+4. **Seedance 2.0-pro for multi-media** — Combine up to 9 images, 3 videos, and 3 audio files (≤12 total)
+5. **Google Search enhancement** — Add `"googleSearch": "true"` with Nano Banana 2 for real-time context
